@@ -6,7 +6,6 @@ import { Transport } from '@nestjs/microservices';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Подключаем микросервис для отправки событий
   app.connectMicroservice({
     transport: Transport.RMQ,
     options: {
