@@ -1,16 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { PrismaService } from 'src/common/prisma.service';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
-    // private readonly prismaService: PrismaService,
   ) {}
 
   async register({ email, password, role }: RegisterDto) {
@@ -21,5 +20,21 @@ export class AuthService {
       role,
     });
     return { id: user.id, email: user.email, role: user.role };
+  }
+
+  async login({ email, password }: LoginDto) {
+    const user = await this.usersService.findByEmail(email);
+    if (!user)
+      throw new UnauthorizedException('Пользователя с таким email нет!');
+
+    const isMatch = await bcrypt.compare(password, user.passwordHash);
+    if (!isMatch) throw new UnauthorizedException('Неверный пароль');
+    const payload = { sub: user.id, role: user.role };
+    const accessToken = this.jwtService.sign(payload);
+
+    return { accessToken };
+  }
+  async validateUser(userId: string) {
+    return this.usersService.findById(userId);
   }
 }
