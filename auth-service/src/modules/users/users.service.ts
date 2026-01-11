@@ -1,28 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/common/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
+import { Role } from 'prisma/generated/enums';
+import { User } from 'prisma/generated/client';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
-  async createUser({ email, passwordHash, role }: CreateUserDto) {
-    return this.prisma.user.create({
+  constructor(private prismaService: PrismaService) {}
+  async createUser(dto: CreateUserDto): Promise<User> {
+    return this.prismaService.user.create({
       data: {
-        email,
-        passwordHash,
-        role,
+        email: dto.email,
+        passwordHash: dto.passwordHash,
+        role: dto.role || Role.USER,
       },
     });
   }
-  async findByEmail(email: string) {
-    return this.prisma.user.findUnique({
+  async findByEmail(email: string): Promise<User | null> {
+    return this.prismaService.user.findUnique({
       where: {
         email,
       },
     });
   }
-  async findById(id: string) {
-    return this.prisma.user.findUnique({
+  async findById(id: string): Promise<User | null> {
+    return this.prismaService.user.findUnique({
       where: { id },
     });
   }
