@@ -35,7 +35,6 @@ export class AuthService {
       role: user.role,
     });
 
-    // const payload = { sub: user.id, role: user.role };
 
     return { id: user.id, email: user.email, role: user.role };
   }
