@@ -2,15 +2,15 @@
 version: "3.8"
 
 services:
-  auth-db:
+  auth_db:
     image: postgres:15
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: auth-db
+      POSTGRES_DB: auth_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-  post-db:
+  post_db:
     image: postgres:15
     ports:
       - "5433:5432"
@@ -29,7 +29,7 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
 
-  auth-service:
+  auth_service:
     build: ./auth-service
     ports:
       - "3001:3001"
@@ -39,7 +39,7 @@ services:
       JWT_SECRET: your-super-secret-jwt-key
     depends_on:
       - rabbitmq
-      - auth-db
+      - auth_db
 
   post-service:
     build: ./post-service
@@ -51,8 +51,8 @@ services:
       AUTH_SERVICE_URL: http://auth-service:3001
     depends_on:
       - rabbitmq
-      - post-db
-      - auth-service
+      - post_db
+      - auth_service
 
 volumes:
   rabbitmq_data:
