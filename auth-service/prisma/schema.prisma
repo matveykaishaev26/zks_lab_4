@@ -10,13 +10,12 @@ datasource db {
 // auth-service/prisma/schema.prisma
 
 model User {
-  id           String  @id @default(uuid())
-  email        String  @unique
+  id           String   @id @default(uuid())
+  email        String   @unique
   passwordHash String
-  role         Role    @default(USER)
-  isBlocked    Boolean @default(false)
-
-  createdAt DateTime @default(now())
+  role         Role     @default(USER)
+  isBlocked    Boolean  @default(false)
+  createdAt    DateTime @default(now())
 }
 
 enum Role {

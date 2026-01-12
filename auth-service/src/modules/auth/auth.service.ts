@@ -7,6 +7,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterResponseDto } from './dto/register-response.dto';
 import { LoginResponseDto } from './dto/login-response.dto';
 import { RabbitMQService } from 'src/common/rabbitmq/rabbitmq.service';
+import { EventTypes } from 'src/common/events/event-types.enum';
 
 @Injectable()
 export class AuthService {
@@ -28,7 +29,7 @@ export class AuthService {
       role,
     });
 
-    await this.rabbitService.publish('user_registered', {
+    await this.rabbitService.publish(EventTypes.USER_REGISTERED, {
       userId: user.id,
       email: user.email,
       role: user.role,
